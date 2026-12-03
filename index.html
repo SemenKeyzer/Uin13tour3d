@@ -28,6 +28,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--f-ui);font-size
 .panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:5}
 #head{top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));padding:10px 12px;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 24px)}
 #head h1{margin:0;font-size:16px;font-weight:600;letter-spacing:.01em;text-wrap:balance}
+#head .height-note{margin:0;max-width:290px;font-size:13px;line-height:1.35}
 #head .sub{color:var(--muted);font-size:12px;font-family:var(--f-num)}
 .seg{display:flex;gap:4px;flex-wrap:wrap}
 button{font:500 13px var(--f-ui);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
@@ -80,6 +81,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <div id="head" class="panel">
   <h1>Подвал · 3D-тур</h1>
   <div class="sub">LiDAR-скан 20.10.2026 · сверено с планом БТИ</div>
+  <p class="height-note">Высоты помещений указаны от пола до подвесного потолка. Для высоты до плиты перекрытия нужен отдельный замер.</p>
   <div class="seg" role="group" aria-label="Режим просмотра">
     <button id="mOrbit" aria-pressed="true">Обзор</button>
     <button id="mWalk" aria-pressed="false">Прогулка</button>
@@ -204,7 +206,7 @@ const rlist = $('rlist');
 ROOMS.forEach((r, i) => {
   const li = document.createElement('li'); const b = document.createElement('button'); b.id = 'room-' + i;
   b.innerHTML = '<span class="n">' + r.n + '</span><span class="nm">' + r.name + '</span><span class="ar">' + r.a.toFixed(1) + '</span>';
-  b.title = r.name + ' · ' + r.a.toFixed(1) + ' м² по модели' + (r.bti ? ' · по БТИ ' + r.bti.toFixed(1) + ' м²' : '') + (r.h ? ' · высота ' + r.h.toFixed(2) + ' м' : '');
+  b.title = r.name + ' · ' + r.a.toFixed(1) + ' м² по модели' + (r.bti ? ' · по БТИ ' + r.bti.toFixed(1) + ' м²' : '') + (r.h ? ' · высота до подвесного потолка ' + r.h.toFixed(2) + ' м' : '');
   b.onclick = () => { document.querySelectorAll('#rlist button').forEach(x => x.classList.toggle('on', x === b)); goRoom(r); if (innerWidth <= 760) setRooms(false); };
   li.appendChild(b); rlist.appendChild(li);
 });
