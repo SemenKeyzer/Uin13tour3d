@@ -258,7 +258,7 @@ const wb = new THREE.Group();
 scene.add(wb);
 const wbMeshes = [], ceilMeshes = [];
 
-loadModel('whitebox2.json?v=facets', 130789, f => $('bar').firstElementChild.style.width = (f * 100).toFixed(0) + '%')
+loadModel('whitebox2.json?v=wallcheck', 118484, f => $('bar').firstElementChild.style.width = (f * 100).toFixed(0) + '%')
   .then(g => {
     g.scene.traverse(o => {
       if (!o.isMesh) return;
